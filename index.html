@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Credit Sudhar Sathi - Credit & Business Consultancy</title>
+<style>
+  :root {
+    --primary: #0f2942;
+    --primary-light: #1e466e;
+    --accent: #00a86b;
+    --accent-dark: #008554;
+    --gold: #f59e0b;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --whatsapp: #25D366;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { background: #cbd5e1; color: var(--text); display: flex; justify-content: center; min-height: 100vh; }
+  .app-shell { width: 100%; max-width: 440px; background: var(--bg); min-height: 100vh; display: flex; flex-direction: column; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.18); padding-bottom: 78px; }
+  
+  /* Header */
+  .header { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: #fff; padding: 18px 18px 22px; border-bottom-left-radius: 22px; border-bottom-right-radius: 22px; box-shadow: 0 4px 12px rgba(15,41,66,0.2); }
+  .header-top { display: flex; justify-content: space-between; align-items: center; }
+  .brand-title { font-size: 20px; font-weight: 800; letter-spacing: 0.2px; }
+  .brand-sub { font-size: 12px; opacity: 0.9; margin-top: 2px; }
+  .badge-pro { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+  .header-banner { margin-top: 14px; background: rgba(255,255,255,0.12); padding: 10px 12px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+  
+  /* Sections */
+  .section { display: none; padding: 16px; animation: fadeIn 0.2s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  
+  .sec-title { font-size: 16px; font-weight: 700; color: var(--primary); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+  
+  /* VIP Banner */
+  .vip-card { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: #fff; border-radius: 16px; padding: 16px; margin-bottom: 16px; border: 1px solid #334155; position: relative; overflow: hidden; }
+  .vip-tag { background: var(--gold); color: #000; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 6px; display: inline-block; margin-bottom: 6px; text-transform: uppercase; }
+  .vip-title { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .vip-desc { font-size: 12px; color: #cbd5e1; line-height: 1.4; margin-bottom: 12px; }
+  .vip-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 10px; }
+  .vip-price { font-size: 20px; font-weight: 800; color: var(--gold); }
+  
+  /* Service Cards */
+  .cat-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin: 14px 0 8px; }
+  .srv-card { background: var(--card); border-radius: 14px; padding: 14px; margin-bottom: 10px; border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+  .srv-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .srv-name { font-size: 14.5px; font-weight: 700; color: var(--primary); }
+  .srv-price { background: #ecfdf5; color: var(--accent-dark); font-weight: 800; font-size: 14px; padding: 4px 10px; border-radius: 8px; white-space: nowrap; border: 1px solid #a7f3d0; }
+  .srv-desc { font-size: 12.5px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+  .btn-book { margin-top: 10px; width: 100%; background: var(--primary); color: #fff; border: none; padding: 9px 12px; border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .btn-book:active { opacity: 0.9; }
+  .btn-wa { background: var(--whatsapp); color: #fff; border: none; padding: 8px 14px; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer; }
+
+  /* Forms & Calculators */
+  .card { background: var(--card); border-radius: 14px; padding: 15px; margin-bottom: 14px; border: 1px solid var(--border); }
+  .form-group { margin-bottom: 12px; }
+  .form-label { display: block; font-size: 12.5px; font-weight: 600; color: var(--text); margin-bottom: 5px; }
+  .form-control { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; background: #f8fafc; color: var(--text); }
+  .form-control:focus { outline: none; border-color: var(--primary); background: #fff; }
+  
+  .result-box { background: #f0fdf4; border: 1px solid #86efac; border-radius: 12px; padding: 12px; margin-top: 12px; display: none; }
+  .result-box.warn { background: #fef2f2; border-color: #fca5a5; }
+  .result-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .result-text { font-size: 12.5px; line-height: 1.45; margin-bottom: 10px; }
+
+  /* Q&A Accordion */
+  .qa-item { background: var(--card); border-radius: 12px; margin-bottom: 10px; border: 1px solid var(--border); overflow: hidden; }
+  .qa-q { padding: 13px 14px; font-size: 13.5px; font-weight: 700; color: var(--primary); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .qa-a { padding: 0 14px 13px; font-size: 12.5px; color: var(--muted); line-height: 1.5; display: none; border-top: 1px solid #f1f5f9; padding-top: 10px; }
+  .qa-item.open .qa-a { display: block; }
+
+  /* Checklist */
+  .doc-list { list-style: none; }
+  .doc-list li { font-size: 12.5px; padding: 7px 0; border-bottom: 1px dashed var(--border); display: flex; align-items: flex-start; gap: 8px; }
+  .doc-list li:last-child { border-bottom: none; }
+
+  /* Bottom Nav */
+  .bottom-nav { position: fixed; bottom: 0; width: 100%; max-width: 440px; background: #fff; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 4px; z-index: 100; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); }
+  .nav-btn { background: none; border: none; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--muted); font-size: 10.5px; font-weight: 600; cursor: pointer; padding: 4px 0; }
+  .nav-btn.active { color: var(--primary); font-weight: 800; }
+  .nav-icon { font-size: 18px; }
+
+  .disclaimer { font-size: 11px; color: var(--muted); text-align: center; padding: 12px 16px; line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Header -->
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <div class="brand-title">Credit Sudhar Sathi</div>
+        <div class="brand-sub">CIBIL Consultancy & Business Registration</div>
+      </div>
+      <div class="badge-pro">Patna, Bihar</div>
+    </div>
+    <div class="header-banner">
+      <span>Consultant: <strong>Dhiraj</strong></span>
+      <span>📞 <strong>9135428651</strong></span>
+    </div>
+  </div>
+
+  <!-- TAB 1: SERVICES & RATE CARD -->
+  <div id="tab-services" class="section active">
+    <div class="vip-card">
+      <div class="vip-tag">All-In-One VIP Package</div>
+      <div class="vip-title">Complete Credit & Loan Solution</div>
+      <div class="vip-desc">Includes 4-Bureau Report Analysis, CIBIL Dispute Filing, Settlement/NOC Guidance, 750+ Score Roadmap & Mudra Loan Consultation.</div>
+      <div class="vip-footer">
+        <div>
+          <div style="font-size:10px; color:#94a3b8;">Total Package Fee</div>
+          <div class="vip-price">₹14,000</div>
+        </div>
+        <button class="btn-wa" onclick="bookService('All-In-One VIP Package', '₹14,000')">Book on WhatsApp</button>
+      </div>
+    </div>
+
+    <div class="cat-label">Credit Score & CIBIL Services</div>
+
+    <div class="srv-card">
+      <div class="srv-top">
+        <div class="srv-name">1. 4-Bureau Credit Report Analysis</div>
+        <div class="srv-price">₹2,000</div>
+      </div>
+      <div class="srv-desc">Detailed check of CIBIL, Experian, CRIF & Equifax reports to identify exact reasons behind low score and loan rejections.</div>
+      <button class="btn-book" onclick="bookService('4-Bureau Credit Report Analysis', '₹2,000')">Select Service (₹2,000) →</button>
+    </div>
+
+    <div class="srv-card">
+      <div class="srv-top">
+        <div class="srv-name">2. CIBIL Score Boost Plan (750+ Roadmap)</div>
+        <div class="srv-price">₹2,500</div>
+      </div>
+      <div class="srv-desc">Step-by-step personalized action plan to improve credit utilization, repayment mix, and build a 750+ score safely.</div>
+      <button class="btn-book" onclick="bookService('CIBIL Score Boost Plan (750+ Roadmap)', '₹2,500')">Select Service (₹2,500) →</button>
+    </div>
+
+    <div class="srv-card">
+      <div class="srv-top">
+        <div class="srv-name">3. Wrong Loan Entry Dispute Resolution</div>
+        <div class="srv-price">₹3,500</div>
+      </div>
+      <div class="srv-desc">Assistance in raising official bureau disputes for unknown loans, closed loans showing active, or incorrect overdue remarks.</div>
+      <button class="btn-book" onclick="bookService('Wrong Loan Entry Dispute Resolution', '₹3,500')">Select Service (₹3,500) →</button>
+    </div>
+
+    <div class="srv-card">
+      <div class="srv-top">
+        <div class="srv-name">4. Settlement & NOC Closure Guidance</div>
+        <div class="srv-price">₹4,500</div>
+      </div>
+      <div class="srv-desc">Complete guidance on converting 'Settled' status to 'Closed', bank NOC follow-up, and bureau status updation.</div>
+      <button class="btn-book" onclick="bookService('Settlement & NOC Closure Guidance', '₹4,500')">Select Service (₹4,500) →</button>
+    </div>
+
+    <div class="cat-label">Tax, Registration & Loan Documentation</div>
+
+    <div class="srv-card">
+      <div class="srv-top">
+        <div class="srv-name">5. Udyam MSME Registration</div>
+        <div class="srv-price">₹500</div>
+      </div>
+      <div class="srv-desc">Official Government MSME Udyam Certificate registration with correct NIC business activity codes for bank loans.</div>
+      <button class="btn-book" onclick="bookService('Udyam MSME Registration', '₹500')">Select Service (₹500) →</button>
+    </div>
+
+    <div class="srv-card">
+      <div class="srv-top">
+        <div class="srv-name">6. Income Tax Return (ITR) Filing</div>
+        <div class="srv-price">₹2,000</div>
+      </div>
+      <div class="srv-desc">Accurate ITR-3 / ITR-4 business & individual tax return preparation required for Mudra, business, and personal loans.</div>
+      <button class="btn-book" onclick="bookService('Income Tax Return (ITR) Filing', '₹2,000')">Select Service (₹2,000) →</button>
+    </div>
+
+    <div class="srv-card">
+      <div class="srv-top">
+        <div class="srv-name">7. New GST Registration & Setup</div>
+        <div class="srv-price">₹3,000</div>
+      </div>
+      <div class="srv-desc">Complete GSTIN application, document verification, and business profile setup for traders and service providers.</div>
+      <button class="btn-book" onclick="bookService('New GST Registration & Setup', '₹3,000')">Select Service (₹3,000) →</button>
+    </div>
+
+    <div class="srv-card">
+      <div class="srv-top">
+        <div class="srv-name">8. Mudra Loan & Business Loan Consultation</div>
+        <div class="srv-price">₹3,000</div>
+      </div>
+      <div class="srv-desc">JanSamarth portal application support, eligibility check, and bank documentation guidance for PMMY Mudra loans.</div>
+      <button class="btn-book" onclick="bookService('Mudra Loan & Business Loan Consultation', '₹3,000')">Select Service (₹3,000) →</button>
+    </div>
+
+    <div class="srv-card">
+      <div class="srv-top">
+        <div class="srv-name">9. Bank Loan Project Report (DPR / CMA)</div>
+        <div class="srv-price">₹3,500</div>
+      </div>
+      <div class="srv-desc">Professional Detailed Project Report (DPR) with 5-year financial projections, balance sheet, and cash flow for bank approval.</div>
+      <button class="btn-book" onclick="bookService('Bank Loan Project Report (DPR / CMA)', '₹3,500')">Select Service (₹3,500) →</button>
+    </div>
+  </div>
+
+  <!-- TAB 2: LEAD FORM -->
+  <div id="tab-lead" class="section">
+    <div class="sec-title">Customer Inquiry / Lead Form</div>
+    <div class="card">
+      <p style="font-size:12.5px; color:var(--muted); margin-bottom:12px;">Fill in your details below. Your inquiry will be sent directly to <strong>Dhiraj (9135428651)</strong> on WhatsApp.</p>
+      
+      <div class="form-group">
+        <label class="form-label">Full Name *</label>
+        <input type="text" id="lead-name" class="form-control" placeholder="Enter customer full name">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Mobile Number *</label>
+        <input type="tel" id="lead-phone" class="form-control" placeholder="Enter 10-digit mobile number" maxlength="10">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">City / District</label>
+        <input type="text" id="lead-city" class="form-control" value="Patna, Bihar">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Select Service *</label>
+        <select id="lead-service" class="form-control">
+          <option value="Udyam MSME Registration (₹500)">Udyam MSME Registration (₹500)</option>
+          <option value="4-Bureau Credit Report Analysis (₹2,000)">4-Bureau Credit Report Analysis (₹2,000)</option>
+          <option value="Income Tax Return - ITR Filing (₹2,000)">Income Tax Return - ITR Filing (₹2,000)</option>
+          <option value="CIBIL Score Boost Plan (₹2,500)">CIBIL Score Boost Plan (₹2,500)</option>
+          <option value="New GST Registration (₹3,000)">New GST Registration (₹3,000)</option>
+          <option value="Mudra Loan Consultation (₹3,000)">Mudra Loan Consultation (₹3,000)</option>
+          <option value="Wrong Loan Entry Dispute (₹3,500)">Wrong Loan Entry Dispute (₹3,500)</option>
+          <option value="Bank Loan Project Report (₹3,500)">Bank Loan Project Report (₹3,500)</option>
+          <option value="Settlement & NOC Closure Guidance (₹4,500)">Settlement & NOC Closure Guidance (₹4,500)</option>
+          <option value="All-In-One VIP Package (₹14,000)">All-In-One VIP Package (₹14,000)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Current CIBIL Score (Optional)</label>
+        <input type="number" id="lead-score" class="form-control" placeholder="e.g. 650 or Not Checked">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Describe Issue / Requirement</label>
+        <textarea id="lead-notes" class="form-control" rows="3" placeholder="Write details about loan rejection, settled account, ITR, or business registration..."></textarea>
+      </div>
+
+      <button class="btn-book" style="background:var(--accent); font-size:14px; padding:12px;" onclick="submitLeadForm()">Submit & Send to WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- TAB 3: TOOLS & CALCULATORS -->
+  <div id="tab-tools" class="section">
+    <div class="sec-title">CIBIL Score Assessment</div>
+    <div class="card">
+      <div class="form-group">
+        <label class="form-label">Enter Current CIBIL Score (300 - 900)</label>
+        <input type="number" id="cibil-input" class="form-control" placeholder="e.g. 640" min="300" max="900">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Primary Credit Issue</label>
+        <select id="cibil-issue" class="form-control">
+          <option value="low">Low Score / Loan Rejection</option>
+          <option value="error">Wrong Loan or Overdue Entry in Report</option>
+          <option value="settled">Old Loan 'Settled' / 'Write-off' Status</option>
+          <option value="new">New to Credit (-1 / 0 Score) + Business Loan</option>
+        </select>
+      </div>
+      <button class="btn-book" onclick="assessCibil()">Analyze Score & Get Recommendation</button>
+
+      <div id="cibil-result" class="result-box">
+        <div id="cibil-res-title" class="result-title"></div>
+        <div id="cibil-res-text" class="result-text"></div>
+        <button id="cibil-res-btn" class="btn-wa" style="width:100%;">Consult Dhiraj on WhatsApp</button>
+      </div>
+    </div>
+
+    <div class="sec-title">Loan EMI Calculator</div>
+    <div class="card">
+      <div class="form-group">
+        <label class="form-label">Loan Amount (₹)</label>
+        <input type="number" id="emi-amount" class="form-control" value="200000">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Annual Interest Rate (%)</label>
+        <input type="number" id="emi-rate" class="form-control" value="11.5" step="0.1">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tenure (Months)</label>
+        <input type="number" id="emi-months" class="form-control" value="36">
+      </div>
+      <button class="btn-book" onclick="calculateEMI()">Calculate Monthly EMI</button>
+      <div id="emi-result" class="result-box">
+        <div id="emi-res-title" class="result-title"></div>
+        <div id="emi-res-text" class="result-text" style="margin-bottom:0;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: Q&A GUIDE -->
+  <div id="tab-qa" class="section">
+    <div class="sec-title">ITR, GST, Udyam & Loan Q&A</div>
+
+    <div class="qa-item open">
+      <div class="qa-q" onclick="toggleQA(this)">1. Why does 'Settled' status show after loan settlement? <span>▼</span></div>
+      <div class="qa-a">When you pay less than the total due amount through a compromise, banks mark the account as 'Settled' instead of 'Closed'. Under RBI rules, no agent can delete an accurate 'Settled' record. To change it to 'Closed', you must pay the remaining waived-off amount to the bank and obtain a No Dues Certificate (NOC).</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggleQA(this)">2. Why is ITR required for a Mudra or Business Loan? <span>▼</span></div>
+      <div class="qa-a">Banks require Income Tax Returns (ITR-3 or ITR-4) to verify your annual business turnover, net profit, and repayment capacity. Usually, 1 to 2 years of ITR helps get faster approval for Mudra loans above ₹2 Lakh.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggleQA(this)">3. When is GST Registration mandatory? <span>▼</span></div>
+      <div class="qa-a">GST registration is mandatory if your annual aggregate turnover exceeds ₹40 Lakh (for goods) or ₹20 Lakh (for services), or if you sell goods inter-state or via e-commerce. Even below the limit, voluntary GST registration increases business credibility with banks.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggleQA(this)">4. What are the benefits of Udyam MSME Registration? <span>▼</span></div>
+      <div class="qa-a">Udyam Registration gives your business official government recognition, helps open a current bank account easily, and makes you eligible for collateral-free Mudra loans, CGTMSE schemes, and government subsidies.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggleQA(this)">5. What is a Project Report (DPR) for a bank loan? <span>▼</span></div>
+      <div class="qa-a">A Detailed Project Report (DPR) is a formal financial document required by banks for Mudra (Kishore/Tarun) and PMEGP loans. It outlines total project cost, machinery/stock requirements, own contribution, and 5-year projected profit & balance sheet.</div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggleQA(this)">6. How are wrong entries removed from CIBIL? <span>▼</span></div>
+      <div class="qa-a">If your report shows a loan you never took or an already paid loan as 'Overdue', an official dispute is raised on the CIBIL/Bureau portal with supporting proof. The bureau verifies with the lender and updates the record within 30 days.</div>
+    </div>
+  </div>
+
+  <!-- TAB 5: DOCS & CONTACT -->
+  <div id="tab-contact" class="section">
+    <div class="sec-title">Consultant Profile</div>
+    <div class="card">
+      <div style="font-size:17px; font-weight:800; color:var(--primary);">Credit Sudhar Sathi</div>
+      <div style="font-size:13px; color:var(--muted); margin-top:2px;">Authorized Consultancy & Documentation Center</div>
+      <hr style="border:none; border-top:1px solid var(--border); margin:10px 0;">
+      <div style="font-size:13.5px; line-height:1.7;">
+        <div><strong>Consultant Name:</strong> Dhiraj</div>
+        <div><strong>Mobile / WhatsApp:</strong> +91 9135428651</div>
+        <div><strong>Location:</strong> Patna, Bihar</div>
+      </div>
+      <button class="btn-wa" style="width:100%; margin-top:12px; padding:11px;" onclick="bookService('General Consultation', 'Inquiry')">Chat Directly on WhatsApp</button>
+    </div>
+
+    <div class="sec-title">Required Documents Checklist</div>
+    <div class="card">
+      <div style="font-size:13px; font-weight:700; color:var(--primary); margin-bottom:6px;">For CIBIL & Loan Dispute:</div>
+      <ul class="doc-list" style="margin-bottom:12px;">
+        <li>✅ PAN Card & Aadhaar Card (Linked with Mobile)</li>
+        <li>✅ Latest CIBIL / Credit Report PDF</li>
+        <li>✅ Bank NOC / Loan Closure Letter (if paid)</li>
+      </ul>
+
+      <div style="font-size:13px; font-weight:700; color:var(--primary); margin-bottom:6px;">For Udyam, ITR, GST & Project Report:</div>
+      <ul class="doc-list">
+        <li>✅ PAN Card & Aadhaar Card of Proprietor</li>
+        <li>✅ Last 6 to 12 Months Bank Account Statement</li>
+        <li>✅ Business Address Proof (Electricity Bill / Rent Agreement)</li>
+        <li>✅ Passport Size Photo & Machinery/Stock Quotation (for DPR)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    Disclaimer: Credit Sudhar Sathi provides credit report analysis, bureau dispute assistance, and business documentation consultancy. We do not guarantee loan approval or unauthorized deletion of accurate bank records.
+  </div>
+
+  <!-- Bottom Navigation -->
+  <div class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('services', this)">
+      <span class="nav-icon">💼</span>
+      <span>Services</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('lead', this)">
+      <span class="nav-icon">📝</span>
+      <span>Lead Form</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('tools', this)">
+      <span class="nav-icon">📊</span>
+      <span>Tools</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('qa', this)">
+      <span class="nav-icon">❓</span>
+      <span>Q&A</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('contact', this)">
+      <span class="nav-icon">📞</span>
+      <span>Contact</span>
+    </button>
+  </div>
+</div>
+
+<script>
+  const PHONE = "919135428651";
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tabId).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function bookService(serviceName, price) {
+    const msg = `Hello Dhiraj (Credit Sudhar Sathi - Patna, Bihar),%0A%0AI want to book/inquire about:%0A*Service:* ${encodeURIComponent(serviceName)}%0A*Fee:* ${encodeURIComponent(price)}%0A%0APlease guide me on the next steps.`;
+    window.open(`https://wa.me/${PHONE}?text=${msg}`, '_blank');
+  }
+
+  function submitLeadForm() {
+    const name = document.getElementById('lead-name').value.trim();
+    const phone = document.getElementById('lead-phone').value.trim();
+    const city = document.getElementById('lead-city').value.trim();
+    const service = document.getElementById('lead-service').value;
+    const score = document.getElementById('lead-score').value.trim() || 'Not Provided';
+    const notes = document.getElementById('lead-notes').value.trim() || 'None';
+
+    if (!name || !phone) {
+      alert("Please enter Customer Name and Mobile Number.");
+      return;
+    }
+
+    const msg = `*New Customer Lead - Credit Sudhar Sathi*%0A%0A` +
+                `*Name:* ${encodeURIComponent(name)}%0A` +
+                `*Mobile:* ${encodeURIComponent(phone)}%0A` +
+                `*Location:* ${encodeURIComponent(city)}%0A` +
+                `*Service:* ${encodeURIComponent(service)}%0A` +
+                `*CIBIL Score:* ${encodeURIComponent(score)}%0A` +
+                `*Details:* ${encodeURIComponent(notes)}`;
+
+    window.open(`https://wa.me/${PHONE}?text=${msg}`, '_blank');
+  }
+
+  function assessCibil() {
+    const score = parseInt(document.getElementById('cibil-input').value);
+    const issue = document.getElementById('cibil-issue').value;
+    const box = document.getElementById('cibil-result');
+    const title = document.getElementById('cibil-res-title');
+    const text = document.getElementById('cibil-res-text');
+    const btn = document.getElementById('cibil-res-btn');
+
+    if (!score || score < 300 || score > 900) {
+      alert("Please enter a valid CIBIL score between 300 and 900.");
+      return;
+    }
+
+    box.style.display = 'block';
+    let recService = "4-Bureau Credit Report Analysis";
+    let recPrice = "₹2,000";
+
+    if (issue === 'settled') {
+      box.className = 'result-box warn';
+      title.innerText = `Score: ${score} (Settled Account Impact)`;
+      text.innerText = "A 'Settled' remark reduces loan eligibility. You need NOC verification and closure guidance to convert 'Settled' to 'Closed'. Recommended: Settlement & NOC Closure Guidance (₹4,500).";
+      recService = "Settlement & NOC Closure Guidance";
+      recPrice = "₹4,500";
+    } else if (issue === 'error') {
+      box.className = 'result-box warn';
+      title.innerText = `Score: ${score} (Report Error Detected)`;
+      text.innerText = "Incorrect loan entries or false overdue remarks can be corrected via bureau dispute within 30 days. Recommended: Wrong Loan Entry Dispute Resolution (₹3,500).";
+      recService = "Wrong Loan Entry Dispute Resolution";
+      recPrice = "₹3,500";
+    } else if (score < 700) {
+      box.className = 'result-box warn';
+      title.innerText = `Score: ${score} (Below Loan Approval Range)`;
+      text.innerText = "Most banks require 720+ for easy approval. Start with a 4-Bureau Report Analysis (₹2,000) or CIBIL Score Boost Plan (₹2,500).";
+      recService = "CIBIL Score Boost Plan (750+ Roadmap)";
+      recPrice = "₹2,500";
+    } else {
+      box.className = 'result-box';
+      title.innerText = `Score: ${score} (Good Standing)`;
+      text.innerText = "Your score is in a good range. For business or Mudra loans, ensure your Udyam (₹500), ITR (₹2,000), and Project Report (₹3,500) are properly prepared.";
+      recService = "Mudra Loan & Business Loan Consultation";
+      recPrice = "₹3,000";
+    }
+
+    btn.onclick = function() { bookService(recService, recPrice); };
+  }
+
+  function calculateEMI() {
+    const P = parseFloat(document.getElementById('emi-amount').value);
+    const annualRate = parseFloat(document.getElementById('emi-rate').value);
+    const N = parseInt(document.getElementById('emi-months').value);
+
+    if (!P || !annualRate || !N) {
+      alert("Please fill all EMI fields.");
+      return;
+    }
+
+    const r = (annualRate / 12) / 100;
+    const emi = (P * r * Math.pow(1 + r, N)) / (Math.pow(1 + r, N) - 1);
+    const totalPay = emi * N;
+    const totalInterest = totalPay - P;
+
+    const box = document.getElementById('emi-result');
+    box.style.display = 'block';
+    document.getElementById('emi-res-title').innerText = `Monthly EMI: ₹${Math.round(emi).toLocaleString('en-IN')}`;
+    document.getElementById('emi-res-text').innerText = `Total Interest: ₹${Math.round(totalInterest).toLocaleString('en-IN')} | Total Payable: ₹${Math.round(totalPay).toLocaleString('en-IN')}`;
+  }
+
+  function toggleQA(el) {
+    el.parentElement.classList.toggle('open');
+  }
+</script>
+
+</body>
+</html>
